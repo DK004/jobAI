@@ -1,6 +1,6 @@
 // Configuration
 const CONFIG = {
-    GROQ_API_KEY: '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',
+    GROQ_API_KEY: localStorage.getItem('groqApiKey') || '',
     GROQ_API_URL: 'https://api.groq.com/openai/v1/chat/completions'
 };
 
@@ -10,6 +10,9 @@ const CONFIG = {
 const recordBtn = document.getElementById('recordBtn');
 const status = document.getElementById('status');
 const conversation = document.getElementById('conversation');
+const apiKeyInput = document.getElementById('apiKey');
+const saveKeyBtn = document.getElementById('saveKey');
+
 
 // Speech Recognition Setup
 let recognition;
@@ -226,7 +229,23 @@ async function getGroqResponse(prompt) {
     }
 }
 
-
+saveKeyBtn.addEventListener('click', () => {
+    const apiKey = apiKeyInput.value.trim();
+    if (apiKey) {
+        localStorage.setItem('groqApiKey', apiKey);
+        CONFIG.GROQ_API_KEY = apiKey;
+        apiKeyInput.value = '';
+        status.textContent = '✅ API Key saved successfully!';
+        
+        // Test the API key
+        testAPIKey(apiKey);
+        
+        setTimeout(() => status.textContent = '', 3000);
+    } else {
+        status.textContent = '❌ Please enter an API key';
+        setTimeout(() => status.textContent = '', 3000);
+    }
+});
 
 
 
@@ -250,6 +269,10 @@ window.addEventListener('load', async () => {
        https://console.groq.com/keys
     `);
 });
+
+
+
+
 
 // Handle page visibility changes
 document.addEventListener('visibilitychange', () => {
