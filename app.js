@@ -240,10 +240,10 @@ saveKeyBtn.addEventListener('click', () => {
         // Test the API key
         testAPIKey(apiKey);
         
-        setTimeout(() => status.textContent = '', 3000);
+        setTimeout(() => status.textContent = '', 5000);
     } else {
         status.textContent = '❌ Please enter an API key';
-        setTimeout(() => status.textContent = '', 3000);
+        setTimeout(() => status.textContent = '', 5000);
     }
 });
 
@@ -281,3 +281,7 @@ document.addEventListener('visibilitychange', () => {
         isRecording = false;
     }
 });
+
+
+
+
